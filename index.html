@@ -139,6 +139,53 @@
 
       .status::before { width: 9px; height: 9px; border-radius: 50%; background: #2bb67b; content: ""; }
 
+      .projects {
+        margin-top: 31px;
+        padding-top: 27px;
+        border-top: 1px solid var(--line);
+      }
+
+      .projects-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .projects h2 { margin: 0; font-size: 0.95rem; }
+      .projects-heading span { color: var(--muted); font-size: 0.82rem; }
+      .project-tabs { display: flex; gap: 7px; margin: 0 0 15px; padding: 0; list-style: none; }
+
+      .project-tab {
+        min-width: 36px;
+        min-height: 36px;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 800;
+        background: transparent;
+      }
+
+      .project-tab:hover { border-color: var(--accent); color: var(--accent); }
+      .project-tab[aria-selected="true"] { border-color: var(--accent); color: white; background: var(--accent); }
+      .project-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      .project-panel {
+        min-height: 126px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--accent-soft) 38%, var(--surface));
+      }
+
+      .project-kind { margin: 0 0 7px; color: var(--accent); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+      .project-panel h3 { margin: 0; font-size: 1.1rem; }
+      .project-panel p:last-child { margin: 9px 0 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
+
       @media (max-width: 560px) {
         body { padding: 15px; }
         .profile-card { border-radius: 22px; }
@@ -173,6 +220,22 @@
           </ul>
         </section>
         <p class="status">Open to software engineering opportunities</p>
+        <section class="projects" aria-labelledby="projects-heading">
+          <div class="projects-heading">
+            <h2 id="projects-heading">Project spotlight</h2>
+            <span>Explore my work</span>
+          </div>
+          <div class="project-tabs" role="tablist" aria-label="Project highlights">
+            <button class="project-tab" id="project-tab-1" type="button" role="tab" aria-selected="true" aria-controls="project-panel">01</button>
+            <button class="project-tab" id="project-tab-2" type="button" role="tab" aria-selected="false" aria-controls="project-panel">02</button>
+            <button class="project-tab" id="project-tab-3" type="button" role="tab" aria-selected="false" aria-controls="project-panel">03</button>
+          </div>
+          <article class="project-panel" id="project-panel" role="tabpanel" aria-labelledby="project-tab-1">
+            <p class="project-kind">Node.js · MongoDB</p>
+            <h3>TeamOps</h3>
+            <p>A collaborative project and task platform with JWT authentication and three-level role-based access control.</p>
+          </article>
+        </section>
       </div>
     </main>
     <script>
@@ -193,6 +256,37 @@
         const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         applyTheme(nextTheme);
         localStorage.setItem('theme', nextTheme);
+      });
+
+      const projects = [
+        {
+          kind: 'Node.js · MongoDB',
+          name: 'TeamOps',
+          summary: 'A collaborative project and task platform with JWT authentication and three-level role-based access control.'
+        },
+        {
+          kind: 'WebRTC · Next.js',
+          name: 'SendIt',
+          summary: 'A browser-native peer-to-peer file-transfer experience with session codes, drag-and-drop, and live transfer states.'
+        },
+        {
+          kind: 'PostgreSQL · REST APIs',
+          name: 'Creator Commerce Platform',
+          summary: 'A self-hosted backend for multi-vendor orders, creator attribution, and commission workflows.'
+        }
+      ];
+      const projectTabs = document.querySelectorAll('.project-tab');
+      const projectPanel = document.querySelector('.project-panel');
+
+      function showProject(index) {
+        const project = projects[index];
+        projectTabs.forEach((tab, tabIndex) => tab.setAttribute('aria-selected', String(tabIndex === index)));
+        projectPanel.setAttribute('aria-labelledby', projectTabs[index].id);
+        projectPanel.innerHTML = `<p class="project-kind">${project.kind}</p><h3>${project.name}</h3><p>${project.summary}</p>`;
+      }
+
+      projectTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showProject(index));
       });
     </script>
   </body>
