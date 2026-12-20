@@ -3,291 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Personal profile card for Kalash Sharma, a backend-focused software engineer."
-    />
+    <meta name="description" content="Personal profile card for Kalash Sharma, a backend-focused software engineer." />
     <title>Kalash Sharma — Software Engineer</title>
     <style>
-      :root {
-        --page: #f5f7fb;
-        --surface: #ffffff;
-        --ink: #172033;
-        --muted: #667085;
-        --line: #e5e9f2;
-        --accent: #5b5cf0;
-        --accent-soft: #edeeff;
-        --shadow: 0 24px 60px rgba(29, 39, 75, 0.14);
-      }
-
-      :root[data-theme="dark"] {
-        --page: #101827;
-        --surface: #192337;
-        --ink: #f4f7ff;
-        --muted: #b5c0d4;
-        --line: #33415b;
-        --accent: #a9abff;
-        --accent-soft: #29345d;
-        --shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
-      }
-
+      :root { --page: #f1f2f2; --surface: #fff; --ink: #161616; --muted: #686868; --line: #ececec; --soft: #f8f8f8; --shadow: 0 20px 38px rgba(17, 23, 34, .13); }
+      :root[data-theme="dark"] { --page: #141619; --surface: #202328; --ink: #fafafa; --muted: #b9bdc5; --line: #343941; --soft: #282c32; --shadow: 0 20px 38px rgba(0, 0, 0, .35); }
       * { box-sizing: border-box; }
-
-      body {
-        min-width: 320px;
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        color: var(--ink);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background:
-          radial-gradient(circle at 6% 4%, #dfe2ff 0, transparent 28rem),
-          radial-gradient(circle at 96% 94%, #d5f4eb 0, transparent 30rem),
-          var(--page);
-        transition: background 180ms ease, color 180ms ease;
-      }
-
-      .profile-card {
-        width: min(100%, 720px);
-        overflow: hidden;
-        background: var(--surface);
-        border: 1px solid rgba(255, 255, 255, 0.75);
-        border-radius: 28px;
-        box-shadow: var(--shadow);
-        transition: background 180ms ease, box-shadow 180ms ease;
-      }
-
-      .card-banner {
-        height: 132px;
-        background: linear-gradient(120deg, #5b5cf0, #778dff 48%, #3cc6ac);
-      }
-
-      .card-body { padding: 0 42px 40px; }
-
-      .card-topbar {
-        display: flex;
-        justify-content: flex-end;
-        height: 0;
-        position: relative;
-        z-index: 1;
-      }
-
-      .theme-toggle {
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
-        margin: 17px 18px 0 0;
-        cursor: pointer;
-        border: 1px solid rgba(255, 255, 255, 0.5);
-        border-radius: 50%;
-        color: #ffffff;
-        background: rgba(19, 29, 58, 0.22);
-        backdrop-filter: blur(8px);
-      }
-
-      .theme-toggle:hover { background: rgba(19, 29, 58, 0.4); }
-      .theme-toggle:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+      body { min-width: 320px; min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 22px; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--page); transition: background 180ms ease, color 180ms ease; }
+      button { font: inherit; }
+      .profile-card { width: min(100%, 470px); overflow: hidden; border: 1px solid rgba(255, 255, 255, .78); border-radius: 42px; background: var(--surface); box-shadow: var(--shadow); transition: background 180ms ease, box-shadow 180ms ease; }
+      .cover { height: 224px; position: relative; overflow: hidden; background: radial-gradient(ellipse 48% 32% at 39% 31%, rgba(255,255,255,.98) 0 41%, transparent 43%), radial-gradient(ellipse 32% 23% at 69% 39%, rgba(255,255,255,.9) 0 42%, transparent 45%), radial-gradient(ellipse 44% 28% at 18% 80%, rgba(255,255,255,.84) 0 43%, transparent 46%), linear-gradient(145deg, #bad9e9, #dbeaf2 72%, #c2dce8); }
+      .cover::after { width: 120%; height: 48px; position: absolute; left: -10%; bottom: -28px; border-radius: 50%; background: rgba(255,255,255,.42); content: ""; }
+      .cover-actions { position: absolute; z-index: 1; top: 18px; right: 18px; display: flex; gap: 8px; }
+      .follow-button, .theme-toggle { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; cursor: pointer; border: 1px solid rgba(27,32,39,.12); color: #15171a; background: rgba(255,255,255,.92); box-shadow: 0 3px 6px rgba(30,36,46,.16); backdrop-filter: blur(8px); }
+      .follow-button { gap: 9px; padding: 0 18px; border-radius: 999px; font-size: 1rem; font-weight: 700; }
+      .follow-button:hover, .theme-toggle:hover { background: #fff; transform: translateY(-1px); }
+      .follow-button:focus-visible, .theme-toggle:focus-visible, .project-tab:focus-visible { outline: 3px solid #5566ff; outline-offset: 3px; }
+      .follow-button[aria-pressed="true"] { color: #fff; background: #17191d; }
+      .follow-icon { font-size: 1.55rem; font-weight: 300; line-height: 1; }
+      .theme-toggle { width: 48px; padding: 0; border-radius: 50%; }
       .theme-toggle svg { width: 20px; height: 20px; fill: currentColor; }
       .theme-toggle .moon-icon { display: none; }
       :root[data-theme="dark"] .theme-toggle .sun-icon { display: none; }
       :root[data-theme="dark"] .theme-toggle .moon-icon { display: block; }
-
-      .avatar {
-        width: 112px;
-        height: 112px;
-        display: grid;
-        place-items: center;
-        margin-top: -56px;
-        border: 5px solid var(--surface);
-        border-radius: 50%;
-        color: white;
-        font-size: 2.1rem;
-        font-weight: 800;
-        letter-spacing: -0.08em;
-        background: #1d2945;
-      }
-
-      .eyebrow {
-        margin: 28px 0 7px;
-        color: var(--accent);
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); letter-spacing: -0.05em; }
-      .role { margin: 8px 0 0; color: var(--muted); font-size: 1.08rem; }
-      .intro { max-width: 57ch; margin: 25px 0 0; line-height: 1.7; }
-
-      .skills { margin-top: 30px; }
-      .skills h2 { margin: 0 0 14px; font-size: 0.95rem; }
-      .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-      .skill-list li { padding: 9px 13px; border-radius: 999px; color: var(--accent); font-size: 0.9rem; font-weight: 700; background: var(--accent-soft); }
-
-      .status {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 30px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .status::before { width: 9px; height: 9px; border-radius: 50%; background: #2bb67b; content: ""; }
-
-      .projects {
-        margin-top: 31px;
-        padding-top: 27px;
-        border-top: 1px solid var(--line);
-      }
-
-      .projects-heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 14px;
-      }
-
-      .projects h2 { margin: 0; font-size: 0.95rem; }
-      .projects-heading span { color: var(--muted); font-size: 0.82rem; }
-      .project-tabs { display: flex; gap: 7px; margin: 0 0 15px; padding: 0; list-style: none; }
-
-      .project-tab {
-        min-width: 36px;
-        min-height: 36px;
-        cursor: pointer;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        color: var(--muted);
-        font: inherit;
-        font-size: 0.82rem;
-        font-weight: 800;
-        background: transparent;
-      }
-
-      .project-tab:hover { border-color: var(--accent); color: var(--accent); }
-      .project-tab[aria-selected="true"] { border-color: var(--accent); color: white; background: var(--accent); }
-      .project-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-      .project-panel {
-        min-height: 126px;
-        padding: 20px;
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        background: color-mix(in srgb, var(--accent-soft) 38%, var(--surface));
-      }
-
-      .project-kind { margin: 0 0 7px; color: var(--accent); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-      .project-panel h3 { margin: 0; font-size: 1.1rem; }
-      .project-panel p:last-child { margin: 9px 0 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
-
-      @media (max-width: 560px) {
-        body { padding: 15px; }
-        .profile-card { border-radius: 22px; }
-        .card-banner { height: 112px; }
-        .card-body { padding: 0 24px 28px; }
-        .avatar { width: 96px; height: 96px; margin-top: -48px; font-size: 1.8rem; }
-        .theme-toggle { margin: 12px 12px 0 0; }
-      }
+      .identity { padding: 0 36px 28px; }
+      .avatar-and-signal { display: flex; align-items: flex-end; gap: 17px; margin-top: -76px; position: relative; z-index: 2; }
+      .avatar { width: 142px; height: 142px; flex: 0 0 auto; overflow: hidden; border: 5px solid var(--surface); border-radius: 50%; background: #d8dfe2; transition: border-color 180ms ease; }
+      .avatar img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 34%; }
+      .signal { min-width: 0; padding-bottom: 18px; }
+      .signal-label { margin: 0 0 8px; color: var(--muted); font-size: .87rem; }
+      .skill-meter { display: flex; gap: 3px; }
+      .skill-meter i { width: 4px; height: 13px; border-radius: 99px; background: #e3e3e3; }
+      .skill-meter i:nth-child(1) { background:#8d6cf2; }.skill-meter i:nth-child(2){background:#b05bf0;}.skill-meter i:nth-child(3){background:#e954c1;}.skill-meter i:nth-child(4){background:#f55482;}.skill-meter i:nth-child(5){background:#f8753c;}.skill-meter i:nth-child(6){background:#f1b128;}.skill-meter i:nth-child(7){background:#cdd73e;}.skill-meter i:nth-child(8){background:#89cd59;}.skill-meter i:nth-child(9){background:#43c886;}.skill-meter i:nth-child(10){background:#57d2bd;}
+      h1 { margin: 26px 0 9px; font-size: clamp(2rem, 7vw, 2.58rem); line-height: 1; letter-spacing: -.065em; }
+      .role { max-width: 28ch; margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.55; }
+      .skill-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 19px 0 0; padding: 0; list-style: none; }
+      .skill-list li { padding: 7px 10px; border-radius: 8px; color: var(--ink); font-size: .76rem; font-weight: 700; background: var(--soft); }
+      .stats { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .stat { min-height: 101px; display: grid; place-content: center; gap: 3px; text-align: center; }.stat + .stat { border-left: 1px solid var(--line); }.stat strong { font-size: 1.45rem; letter-spacing: -.055em; }.stat span { color: var(--muted); font-size: .87rem; }
+      .project-area { padding: 25px 36px 29px; }.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 13px; }.section-title h2 { margin: 0; font-size: .91rem; }.section-title span { color: var(--muted); font-size: .77rem; }
+      .project-tabs { display: flex; gap: 7px; margin: 0 0 12px; padding: 0; list-style: none; }.project-tab { min-width: 37px; min-height: 34px; cursor: pointer; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: transparent; font-size: .75rem; font-weight: 800; }.project-tab[aria-selected="true"] { border-color: var(--ink); color: var(--surface); background: var(--ink); }
+      .project-panel { min-height: 111px; padding: 16px; border-radius: 14px; background: var(--soft); }.project-kind { margin: 0 0 5px; color: var(--muted); font-size: .71rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }.project-panel h3 { margin: 0; font-size: 1.03rem; }.project-panel p:last-child { margin: 6px 0 0; color: var(--muted); font-size: .83rem; line-height: 1.45; }
+      .card-footer { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); background: var(--soft); }.footer-item { min-height: 66px; display: grid; place-items: center; color: var(--ink); font-size: .77rem; font-weight: 700; }.footer-item + .footer-item { border-left: 1px solid var(--line); }.footer-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.9; }
+      @media (max-width: 460px) { body { padding: 0; place-items: start center; }.profile-card { min-height: 100vh; border: 0; border-radius: 0; }.cover { height: 210px; }.identity,.project-area { padding-left: 25px; padding-right: 25px; }.avatar { width: 124px; height: 124px; }.avatar-and-signal { margin-top: -65px; gap: 13px; }.signal { padding-bottom: 12px; }h1 { margin-top: 23px; } }
+      @media (max-width: 365px) { .follow-button { padding: 0 13px; }.avatar { width: 108px; height: 108px; }.avatar-and-signal { margin-top: -56px; }.skill-meter i { width: 3px; } }
+      @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     </style>
   </head>
   <body>
     <main class="profile-card">
-      <div class="card-banner" aria-hidden="true"></div>
-      <div class="card-topbar">
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a1 1 0 0 0 1-1V2a1 1 0 0 0-2 0v1.5a1 1 0 0 0 1 1Zm0 15a1 1 0 0 0-1 1V22a1 1 0 0 0 2 0v-1.5a1 1 0 0 0-1-1ZM4.5 12a1 1 0 0 0-1-1H2a1 1 0 0 0 0 2h1.5a1 1 0 0 0 1-1Zm17.5-1H20.5a1 1 0 0 0 0 2H22a1 1 0 0 0 0-2ZM6.34 7.76a1 1 0 0 0 1.42-1.42L6.7 5.28a1 1 0 1 0-1.42 1.42l1.06 1.06Zm11.32 8.48a1 1 0 0 0-1.42 1.42l1.06 1.06a1 1 0 1 0 1.42-1.42l-1.06-1.06ZM18.72 5.28a1 1 0 0 0-1.42 0l-1.06 1.06a1 1 0 0 0 1.42 1.42l1.06-1.06a1 1 0 0 0 0-1.42ZM7.76 16.24a1 1 0 0 0-1.42 0l-1.06 1.06a1 1 0 1 0 1.42 1.42l1.06-1.06a1 1 0 0 0 0-1.42ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" /></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.3A8.8 8.8 0 0 1 8.7 3.5 9 9 0 1 0 20.5 15.3Z" /></svg>
-        </button>
-      </div>
-      <div class="card-body">
-        <div class="avatar" aria-label="Kalash Sharma initials">KS</div>
-        <p class="eyebrow">Hello, I’m</p>
-        <h1>Kalash Sharma</h1>
-        <p class="role">Backend-Focused Software Engineer</p>
-        <p class="intro">I build reliable web systems, from thoughtful APIs and data models to polished user experiences.</p>
-        <section class="skills" aria-labelledby="skills-heading">
-          <h2 id="skills-heading">Core toolkit</h2>
-          <ul class="skill-list">
-            <li>Node.js</li>
-            <li>TypeScript</li>
-            <li>PostgreSQL</li>
-          </ul>
-        </section>
-        <p class="status">Open to software engineering opportunities</p>
-        <section class="projects" aria-labelledby="projects-heading">
-          <div class="projects-heading">
-            <h2 id="projects-heading">Project spotlight</h2>
-            <span>Explore my work</span>
-          </div>
-          <div class="project-tabs" role="tablist" aria-label="Project highlights">
-            <button class="project-tab" id="project-tab-1" type="button" role="tab" aria-selected="true" aria-controls="project-panel">01</button>
-            <button class="project-tab" id="project-tab-2" type="button" role="tab" aria-selected="false" aria-controls="project-panel">02</button>
-            <button class="project-tab" id="project-tab-3" type="button" role="tab" aria-selected="false" aria-controls="project-panel">03</button>
-          </div>
-          <article class="project-panel" id="project-panel" role="tabpanel" aria-labelledby="project-tab-1">
-            <p class="project-kind">Node.js · MongoDB</p>
-            <h3>TeamOps</h3>
-            <p>A collaborative project and task platform with JWT authentication and three-level role-based access control.</p>
-          </article>
-        </section>
-      </div>
+      <header class="cover">
+        <div class="cover-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a1 1 0 0 0 1-1V2a1 1 0 0 0-2 0v1.5a1 1 0 0 0 1 1Zm0 15a1 1 0 0 0-1 1V22a1 1 0 0 0 2 0v-1.5a1 1 0 0 0-1-1ZM4.5 12a1 1 0 0 0-1-1H2a1 1 0 0 0 0 2h1.5a1 1 0 0 0 1-1Zm17.5-1H20.5a1 1 0 0 0 0 2H22a1 1 0 0 0 0-2ZM6.34 7.76a1 1 0 0 0 1.42-1.42L6.7 5.28a1 1 0 1 0-1.42 1.42l1.06 1.06Zm11.32 8.48a1 1 0 0 0-1.42 1.42l1.06 1.06a1 1 0 1 0 1.42 1.42l-1.06-1.06ZM18.72 5.28a1 1 0 0 0-1.42 0l-1.06 1.06a1 1 0 0 0 1.42 1.42l1.06-1.06a1 1 0 0 0 0-1.42ZM7.76 16.24a1 1 0 0 0-1.42 0l-1.06 1.06a1 1 0 1 0 1.42 1.42l1.06-1.06a1 1 0 0 0 0-1.42ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" /></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.3A8.8 8.8 0 0 1 8.7 3.5 9 9 0 1 0 20.5 15.3Z" /></svg></button>
+          <button class="follow-button" type="button" aria-pressed="false"><span class="follow-label">Follow</span><span class="follow-icon" aria-hidden="true">+</span></button>
+        </div>
+      </header>
+      <section class="identity" aria-labelledby="profile-name">
+        <div class="avatar-and-signal"><div class="avatar"><img src="assets/profile-photo.png" alt="Kalash Sharma" /></div><div class="signal" aria-label="Core skills level"><p class="signal-label">stack.</p><div class="skill-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <h1 id="profile-name">Kalash Sharma</h1><p class="role">Backend-focused software engineer building reliable, thoughtful web systems.</p><ul class="skill-list" aria-label="Technical skills"><li>Node.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>
+      </section>
+      <section class="stats" aria-label="Professional summary"><div class="stat"><strong>7+</strong><span>Merged PRs</span></div><div class="stat"><strong>3</strong><span>Featured Builds</span></div><div class="stat"><strong>300+</strong><span>Problems Solved</span></div></section>
+      <section class="project-area" aria-labelledby="projects-heading"><div class="section-title"><h2 id="projects-heading">Project spotlight</h2><span>Explore my work</span></div><div class="project-tabs" role="tablist" aria-label="Project highlights"><button class="project-tab" id="project-tab-1" type="button" role="tab" aria-selected="true" aria-controls="project-panel">01</button><button class="project-tab" id="project-tab-2" type="button" role="tab" aria-selected="false" aria-controls="project-panel">02</button><button class="project-tab" id="project-tab-3" type="button" role="tab" aria-selected="false" aria-controls="project-panel">03</button></div><article class="project-panel" id="project-panel" role="tabpanel" aria-labelledby="project-tab-1"><p class="project-kind">Node.js · MongoDB</p><h3>TeamOps</h3><p>A collaborative project and task platform with JWT authentication and three-level role-based access control.</p></article></section>
+      <footer class="card-footer" aria-label="Profile details"><div class="footer-item"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Projects</span></div><div class="footer-item"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg><span>Backend</span></div><div class="footer-item"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.5A6.3 6.3 0 0 1 13.5 3c-.5 0-1 0-1.5.1Z"/></svg><span>Available</span></div></footer>
     </main>
     <script>
       const themeToggle = document.querySelector('.theme-toggle');
       const savedTheme = localStorage.getItem('theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-      function applyTheme(theme) {
-        const isDark = theme === 'dark';
-        document.documentElement.dataset.theme = theme;
-        themeToggle.setAttribute('aria-pressed', String(isDark));
-        themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
-      }
-
+      function applyTheme(theme) { const isDark = theme === 'dark'; document.documentElement.dataset.theme = theme; themeToggle.setAttribute('aria-pressed', String(isDark)); themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`); }
       applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-
-      themeToggle.addEventListener('click', () => {
-        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        applyTheme(nextTheme);
-        localStorage.setItem('theme', nextTheme);
-      });
-
+      themeToggle.addEventListener('click', () => { const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(nextTheme); localStorage.setItem('theme', nextTheme); });
+      const followButton = document.querySelector('.follow-button');
+      followButton.addEventListener('click', () => { const isFollowing = followButton.getAttribute('aria-pressed') === 'true'; followButton.setAttribute('aria-pressed', String(!isFollowing)); followButton.querySelector('.follow-label').textContent = isFollowing ? 'Follow' : 'Following'; followButton.querySelector('.follow-icon').textContent = isFollowing ? '+' : '✓'; });
       const projects = [
-        {
-          kind: 'Node.js · MongoDB',
-          name: 'TeamOps',
-          summary: 'A collaborative project and task platform with JWT authentication and three-level role-based access control.'
-        },
-        {
-          kind: 'WebRTC · Next.js',
-          name: 'SendIt',
-          summary: 'A browser-native peer-to-peer file-transfer experience with session codes, drag-and-drop, and live transfer states.'
-        },
-        {
-          kind: 'PostgreSQL · REST APIs',
-          name: 'Creator Commerce Platform',
-          summary: 'A self-hosted backend for multi-vendor orders, creator attribution, and commission workflows.'
-        }
+        { kind: 'Node.js · MongoDB', name: 'TeamOps', summary: 'A collaborative project and task platform with JWT authentication and three-level role-based access control.' },
+        { kind: 'WebRTC · Next.js', name: 'SendIt', summary: 'A browser-native peer-to-peer file-transfer experience with session codes, drag-and-drop, and live transfer states.' },
+        { kind: 'PostgreSQL · REST APIs', name: 'Creator Commerce Platform', summary: 'A self-hosted backend for multi-vendor orders, creator attribution, and commission workflows.' }
       ];
-      const projectTabs = document.querySelectorAll('.project-tab');
-      const projectPanel = document.querySelector('.project-panel');
-
-      function showProject(index) {
-        const project = projects[index];
-        projectTabs.forEach((tab, tabIndex) => tab.setAttribute('aria-selected', String(tabIndex === index)));
-        projectPanel.setAttribute('aria-labelledby', projectTabs[index].id);
-        projectPanel.innerHTML = `<p class="project-kind">${project.kind}</p><h3>${project.name}</h3><p>${project.summary}</p>`;
-      }
-
-      projectTabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => showProject(index));
-      });
+      const projectTabs = document.querySelectorAll('.project-tab'); const projectPanel = document.querySelector('.project-panel');
+      function showProject(index) { const project = projects[index]; projectTabs.forEach((tab, tabIndex) => tab.setAttribute('aria-selected', String(tabIndex === index))); projectPanel.setAttribute('aria-labelledby', projectTabs[index].id); projectPanel.innerHTML = `<p class="project-kind">${project.kind}</p><h3>${project.name}</h3><p>${project.summary}</p>`; }
+      projectTabs.forEach((tab, index) => { tab.addEventListener('click', () => showProject(index)); tab.addEventListener('keydown', (event) => { if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return; event.preventDefault(); let nextIndex = index; if (event.key === 'ArrowRight') nextIndex = (index + 1) % projectTabs.length; if (event.key === 'ArrowLeft') nextIndex = (index - 1 + projectTabs.length) % projectTabs.length; if (event.key === 'Home') nextIndex = 0; if (event.key === 'End') nextIndex = projectTabs.length - 1; showProject(nextIndex); projectTabs[nextIndex].focus(); }); });
     </script>
   </body>
 </html>
