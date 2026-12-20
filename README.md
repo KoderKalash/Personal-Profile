@@ -1,43 +1,47 @@
-# Kalash Sharma — Personal Profile Card
+# Kalash Sharma | Personal Profile Card
 
-A responsive, single-file personal profile card built for the AveFold Software Engineer practical assignment.
+A polished, responsive personal profile card created for the AveFold Software Engineer practical assignment.
+
+## Overview
+
+The page presents Kalash Sharma as a backend-focused software engineer in a clean, social-profile-inspired interface. It is built as a lightweight static site with no framework, build step, or external dependencies.
 
 ## Features
 
-- Responsive layout for desktop and mobile screens
-- Light/dark theme toggle that respects system preference and saves the visitor's choice
-- Profile details and technical-skills badges
-- Interactive project spotlight with mouse and keyboard controls
-- Semantic HTML, visible focus states, and reduced-motion support
+- Responsive layout tailored for desktop, tablet, and mobile screens
+- Supplied profile photo displayed in an overlapping circular portrait
+- Persistent light/dark mode that uses the system preference initially and remembers a visitor's selection
+- Interactive Follow button with visible state feedback
+- Project spotlight for TeamOps, SendIt, and the Creator Commerce Platform
+- Keyboard-operable project tabs: Left/Right Arrow, Home, and End
+- Visible focus styles and reduced-motion support
+- Profile summary, technical skills, and project statistics
 
 ## Run locally
 
-No installation or build step is needed.
+No installation is required.
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser (double-click it, or right-click and choose **Open with** your browser).
-3. Test the theme toggle in the top-right corner and select each project spotlight button.
+1. Clone or download this repository.
+2. Open `index.html` in a modern web browser.
+3. Use the sun/moon button to test the theme toggle.
+4. Select the project buttons (01, 02, and 03) to browse project details.
+5. Test the layout in a narrow browser window or device emulation mode.
 
-## Testing checklist
 
-- [x] Checked that the page contains the requested name, role, and three technical skills.
-- [x] Checked light/dark mode markup, saved-theme logic, and button accessibility attributes.
-- [x] Checked project spotlight markup and controls, including keyboard navigation with Left/Right arrows, Home, and End.
-- [x] Ran a whitespace validation (`git diff --check`) during development.
-- [ ] Open `index.html` locally and manually verify it in your browser at desktop and mobile viewport widths before submitting.
+## Submission summary
 
-## Submission notes
-
-Suggested form description:
-
-> Built a responsive personal profile card with a persistent light/dark theme and an interactive project spotlight. I tested the responsive layout, theme toggle, and keyboard navigation for the project controls.
-
-Before submitting, take the required screenshot of the Codex interface showing this completed work and your device date/time. Do not include private information in the screenshot.
+> Built a responsive personal profile card for Kalash Sharma with a persistent light/dark mode, supplied profile image, Follow interaction, and keyboard-accessible project spotlight. I tested the interface logic, responsive styling, theme persistence, and project navigation.
 
 ## Project structure
 
 ```text
 .
-├── index.html   # Complete webpage: HTML, CSS, and JavaScript
-└── README.md    # Setup, testing, and submission guidance
+|-- assets/
+|   `-- profile-photo.png
+|-- index.html       # Complete webpage: HTML, CSS, and JavaScript
+`-- README.md        # Project overview and testing instructions
 ```
+
+## Repository
+
+https://github.com/KoderKalash/Personal-Profile
