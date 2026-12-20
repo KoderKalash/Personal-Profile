@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal profile card for Kalash Sharma, a backend-focused software engineer."
+    />
+    <title>Kalash Sharma — Software Engineer</title>
+    <style>
+      :root {
+        --page: #f5f7fb;
+        --surface: #ffffff;
+        --ink: #172033;
+        --muted: #667085;
+        --line: #e5e9f2;
+        --accent: #5b5cf0;
+        --accent-soft: #edeeff;
+        --shadow: 0 24px 60px rgba(29, 39, 75, 0.14);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 6% 4%, #dfe2ff 0, transparent 28rem),
+          radial-gradient(circle at 96% 94%, #d5f4eb 0, transparent 30rem),
+          var(--page);
+      }
+
+      .profile-card {
+        width: min(100%, 720px);
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .card-banner {
+        height: 132px;
+        background: linear-gradient(120deg, #5b5cf0, #778dff 48%, #3cc6ac);
+      }
+
+      .card-body { padding: 0 42px 40px; }
+
+      .avatar {
+        width: 112px;
+        height: 112px;
+        display: grid;
+        place-items: center;
+        margin-top: -56px;
+        border: 5px solid var(--surface);
+        border-radius: 50%;
+        color: white;
+        font-size: 2.1rem;
+        font-weight: 800;
+        letter-spacing: -0.08em;
+        background: #1d2945;
+      }
+
+      .eyebrow {
+        margin: 28px 0 7px;
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); letter-spacing: -0.05em; }
+      .role { margin: 8px 0 0; color: var(--muted); font-size: 1.08rem; }
+      .intro { max-width: 57ch; margin: 25px 0 0; line-height: 1.7; }
+
+      .skills { margin-top: 30px; }
+      .skills h2 { margin: 0 0 14px; font-size: 0.95rem; }
+      .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+      .skill-list li { padding: 9px 13px; border-radius: 999px; color: #4143b9; font-size: 0.9rem; font-weight: 700; background: var(--accent-soft); }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 30px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .status::before { width: 9px; height: 9px; border-radius: 50%; background: #2bb67b; content: ""; }
+
+      @media (max-width: 560px) {
+        body { padding: 15px; }
+        .profile-card { border-radius: 22px; }
+        .card-banner { height: 112px; }
+        .card-body { padding: 0 24px 28px; }
+        .avatar { width: 96px; height: 96px; margin-top: -48px; font-size: 1.8rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="profile-card">
+      <div class="card-banner" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="avatar" aria-label="Kalash Sharma initials">KS</div>
+        <p class="eyebrow">Hello, I’m</p>
+        <h1>Kalash Sharma</h1>
+        <p class="role">Backend-Focused Software Engineer</p>
+        <p class="intro">I build reliable web systems, from thoughtful APIs and data models to polished user experiences.</p>
+        <section class="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Core toolkit</h2>
+          <ul class="skill-list">
+            <li>Node.js</li>
+            <li>TypeScript</li>
+            <li>PostgreSQL</li>
+          </ul>
+        </section>
+        <p class="status">Open to software engineering opportunities</p>
+      </div>
+    </main>
+  </body>
+</html>
